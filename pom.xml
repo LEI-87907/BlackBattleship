@@ -77,7 +77,9 @@
             <version>3.5.2</version>
             <configuration>
                 <testFailureIgnore>true</testFailureIgnore>
+                <!-- agente do AspectJ (passos @Step do Allure); o add-opens evita os erros do AspectJ em JDKs recentes -->
                 <argLine>
+                    --add-opens java.base/java.lang=ALL-UNNAMED
                     -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
                 </argLine>
                 <systemProperties>
